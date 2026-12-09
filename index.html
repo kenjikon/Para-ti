@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amor ❤️</title>
+    <!-- Fuentes elegantes de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           1. ESTILOS GENERALES Y FONDO DE LA PÁGINA
+           ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            /* CAMBIA AQUÍ LA URL DE LA IMAGEN DE FONDO DE TODA LA PÁGINA */
+            background-image: url('fondo.jpe');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Capa oscura sutil sobre el fondo para que todo se lea bien */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 5, 20, 0.55);
+            z-index: -1;
+        }
+
+        /* =========================================
+           BOTÓN FLOTANTE DE MÚSICA
+           ========================================= */
+        .music-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 100;
+            background: linear-gradient(135deg, #ff4da6, #b30059);
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50px;
+            padding: 12px 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 26, 140, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.06);
+            box-shadow: 0 10px 30px rgba(255, 77, 166, 0.8);
+        }
+
+        .music-btn.playing {
+            animation: pulseMusic 1.8s infinite;
+        }
+
+        @keyframes pulseMusic {
+            0% { box-shadow: 0 0 0 0 rgba(255, 77, 166, 0.7); }
+            70% { box-shadow: 0 0 0 14px rgba(255, 77, 166, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 77, 166, 0); }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px 90px 20px;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+       /* =========================================
+           2. TÍTULO CON LETRAS BRILLANTES (NEÓN MORADO)
+           ========================================= */
+        .glowing-title {
+            font-family: 'Alex Brush', cursive;
+            font-size: 5rem;
+            color: #f8e6ff; /* Blanco con un toque lila en el centro del tubo neón */
+            margin-bottom: 30px;
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 12px #d580ff,
+                0 0 25px #b84dff,
+                0 0 45px #8000ff,
+                0 0 80px #5900b3;
+            animation: pulseNeon 2.2s infinite alternate;
+        }
+
+        @keyframes pulseNeon {
+            0% {
+                text-shadow: 
+                    0 0 5px #fff,
+                    0 0 10px #cc66ff,
+                    0 0 20px #9900ff,
+                    0 0 35px #6600cc;
+                transform: scale(1);
+            }
+            100% {
+                text-shadow: 
+                    0 0 8px #fff,
+                    0 0 18px #e099ff,
+                    0 0 35px #bf40ff,
+                    0 0 60px #8000ff,
+                    0 0 95px #4d0099;
+                transform: scale(1.03);
+            }
+        }
+
+        /* =========================================
+           3. CAJA DE TEXTO CON FONDO PROPIO
+           ========================================= */
+        .message-box {
+            background: linear-gradient(135deg, rgba(40, 10, 35, 0.85), rgba(85, 20, 60, 0.80));
+            /* Si prefieres una imagen de fondo en el texto, descomenta la siguiente línea: */
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('texto.jpg');
+            background-size: cover;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 182, 193, 0.4);
+            border-radius: 20px;
+            padding: 35px;
+            margin: 0 auto 50px auto;
+            max-width: 750px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .message-box p {
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: #ffd1e8;
+            font-weight: 300;
+        }
+
+        /* =========================================
+           4. GALERÍA DE IMÁGENES QUE SE VOLTEAN
+           ========================================= */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            height: 340px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            border-radius: 18px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 192, 203, 0.5);
+        }
+
+        .flip-card-front img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .flip-card:hover .flip-card-front img {
+            transform: scale(1.05);
+        }
+
+        .click-hint {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.65);
+            color: #fff;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            pointer-events: none;
+        }
+
+        .flip-card-back {
+            background: linear-gradient(145deg, #4a0e2e, #881c54);
+            color: white;
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .flip-card-back h3 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            color: #ffb3d9;
+            margin-bottom: 12px;
+        }
+
+        .flip-card-back p {
+            font-size: 0.98rem;
+            line-height: 1.6;
+        }
+
+        /* =========================================
+           5. FLORES QUE SE MUEVEN (ANIMACIÓN)
+           ========================================= */
+        .flower {
+            position: fixed;
+            top: -50px;
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+            animation: fallAndSway linear infinite;
+        }
+
+        @keyframes fallAndSway {
+            0% {
+                transform: translateY(-50px) translateX(0px) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.9; }
+            50% { transform: translateY(50vh) translateX(45px) rotate(180deg); }
+            90% { opacity: 0.9; }
+            100% {
+                transform: translateY(105vh) translateX(-30px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .glowing-title { font-size: 3.2rem; }
+            .message-box { padding: 25px 20px; font-size: 1rem; }
+            .music-btn { bottom: 15px; right: 15px; font-size: 0.85rem; padding: 10px 16px; }
+        }
+/* =========================================
+   GIRASOL FINAL Y FRASE
+   ========================================= */
+.sunflower-finale {
+    grid-column: 1 / -1; /* Hace que ocupe todo el ancho aunque esté dentro de la galería */
+    width: 100%;
+    margin: 60px auto 20px auto;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 18px;
+}
+
+.sunflower-svg {
+    filter: drop-shadow(0 0 18px rgba(250, 204, 21, 0.45));
+    animation: swaySunflower 5s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes swaySunflower {
+    0%, 100% {
+        transform: rotate(-4deg) scale(1);
+    }
+    50% {
+        transform: rotate(4deg) scale(1.04);
+    }
+}
+
+.sunflower-quote {
+    font-family: 'Alex Brush', cursive;
+    font-size: 2.5rem;
+    color: #fff3b0;
+    text-shadow: 0 0 12px rgba(250, 204, 21, 0.5), 0 2px 8px rgba(0, 0, 0, 0.7);
+    max-width: 650px;
+    line-height: 1.3;
+}
+
+@media (max-width: 600px) {
+    .sunflower-quote {
+        font-size: 2rem;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- AUDIO DE FONDO (loop hace que se repita sola al terminar) -->
+    <!-- CAMBIA 'cancion.mp3' POR EL NOMBRE DE TU ARCHIVO DE AUDIO -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="cancion.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <!-- BOTÓN PARA REPRODUCIR / PAUSAR -->
+    <button id="music-toggle" class="music-btn" aria-label="Reproducir o pausar música">
+        <span id="music-icon">🎵</span>
+        <span id="music-text">Reproducir canción</span>
+    </button>
+
+    <div class="container">
+        <!-- TÍTULO BRILLANTE -->
+        <h1 class="glowing-title">Para el amor de mi vida</h1>
+
+        <!-- TEXTO PRINCIPAL CON SU PROPIO FONDO -->
+        <div class="message-box">
+            <p> 
+                Desde que llegaste a mi vida, cada día tiene un color diferente y una razón más para sonreír.
+                Quiero poder acompañarte hasta donde tú me lo permitas, poder seguir escuchando tu voz, tu risa y tus chistes que tanto me hacen reír. Quiero poder ser testigo de lo que pase en tus días, tus logros, tus caídas, incluso la mas mínima cosa que te suceda.
+                Espero poder hacerte tan feliz como tú lo haces conmigo, y aunque no tengamos momentos buenos, quiero que sepas que eso no define y no afectara el amor que siento por ti, ni hoy, ni nunca.
+
+            </p>
+            <p>
+                Felices 14 meses mi niña bonita. 
+            </p>
+        </div>
+
+        <p class="subtitle"> Haz clic en cada foto para descubrir un mensaje </p>
+
+        <!-- GALERÍA DE FOTOS GIRATORIAS -->
+        <div class="gallery">
+            
+            <!-- TARJETA 1 -->
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="comienzo.jpg">
+                        <span class="click-hint">Toca para voltear</span>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>Nuestro comienzo</h3>
+                        <p>Nunca voy a olvidar el día en que todo empezó. Aunque al comienzo fue de una manera inesperada y torpe, fue el mejor regalo que me pudo dar la vida.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA 2 -->
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="ojos.jpg">
+                        <span class="click-hint">Toca para voltear</span>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>Tus ojos</h3>
+                        <p>Lo mejor de ti es cuando te miro a los ojos...me siento mas fuerte y débil al mismo tiempo.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA 3 -->
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="futuro.jpg">
+                        <span class="click-hint">Toca para voltear</span>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>Nuestro futuro</h3>
+                        <p>Todos tenemos que escoger, yo te escojo a ti. Quiero guardarte solo para mi mientras ambos sigamos con vida.</p>
+                    </div>
+                </div>
+             </div>
+
+<!-- CIERRE CON GIRASOL Y FRASE -->
+<div class="sunflower-finale">
+    <svg class="sunflower-svg" viewBox="0 0 200 200" width="150" height="150" aria-label="Girasol">
+        <defs>
+            <radialGradient id="sunflowerCenter" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#4a2511" />
+                <stop offset="75%" stop-color="#2b1307" />
+                <stop offset="100%" stop-color="#1a0a03" />
+            </radialGradient>
+        </defs>
+
+        <!-- Pétalos exteriores -->
+        <g fill="#f59e0b">
+            <ellipse cx="100" cy="24" rx="13" ry="26" transform="rotate(0 100 100)" />
+            <ellipse cx="100" cy="24" rx="13" ry="26" transform="rotate(30 100 100)" />
+            <ellipse cx="100" cy="24" rx="13" ry="26" transform="rotate(60 100 100)" />
+            <ellipse cx="100" cy="24" rx="13" ry="26" transform="rotate(90 100 100)" />
+            <ellipse cx="100" cy="24" rx="13" ry="26" transform="rotate(120 100 100)" />
+            <ellipse cx="100" cy="24" rx="13" ry="26" transform="rotate(150 100 100)" />
+            <ellipse cx="100" cy="24" rx="13" ry="26" transform="rotate(180 100 100)" />
+            <ellipse cx="100" cy="24" rx="13" ry="26" transform="rotate(210 100 100)" />
+            <ellipse cx="100" cy="24" rx="13" ry="26" transform="rotate(240 100 100)" />
+            <ellipse cx="100" cy="24" rx="13" ry="26" transform="rotate(270 100 100)" />
+            <ellipse cx="100" cy="24" rx="13" ry="26" transform="rotate(300 100 100)" />
+            <ellipse cx="100" cy="24" rx="13" ry="26" transform="rotate(330 100 100)" />
+        </g>
+
+        <!-- Pétalos interiores más claros para dar volumen -->
+        <g fill="#fde047">
+            <ellipse cx="100" cy="34" rx="10" ry="20" transform="rotate(15 100 100)" />
+            <ellipse cx="100" cy="34" rx="10" ry="20" transform="rotate(45 100 100)" />
+            <ellipse cx="100" cy="34" rx="10" ry="20" transform="rotate(75 100 100)" />
+            <ellipse cx="100" cy="34" rx="10" ry="20" transform="rotate(105 100 100)" />
+            <ellipse cx="100" cy="34" rx="10" ry="20" transform="rotate(135 100 100)" />
+            <ellipse cx="100" cy="34" rx="10" ry="20" transform="rotate(165 100 100)" />
+            <ellipse cx="100" cy="34" rx="10" ry="20" transform="rotate(195 100 100)" />
+            <ellipse cx="100" cy="34" rx="10" ry="20" transform="rotate(225 100 100)" />
+            <ellipse cx="100" cy="34" rx="10" ry="20" transform="rotate(255 100 100)" />
+            <ellipse cx="100" cy="34" rx="10" ry="20" transform="rotate(285 100 100)" />
+            <ellipse cx="100" cy="34" rx="10" ry="20" transform="rotate(315 100 100)" />
+            <ellipse cx="100" cy="34" rx="10" ry="20" transform="rotate(345 100 100)" />
+        </g>
+
+        <!-- Centro del girasol -->
+        <circle cx="100" cy="100" r="34" fill="url(#sunflowerCenter)" stroke="#eab308" stroke-width="3" />
+    </svg>
+
+    <p class="sunflower-quote">
+        Como los girasoles buscan el sol, yo siempre voy a buscarte a ti. 
+    </p>
+</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SCRIPT PARA LA MÚSICA Y LAS FLORES -->
+    <script>
+        // --- CONTROL DE MÚSICA ---
+        const music = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-toggle');
+        const musicIcon = document.getElementById('music-icon');
+        const musicText = document.getElementById('music-text');
+        let isPlaying = false;
+        let autoStartAttempted = false;
+
+        // Ajusta el volumen de 0.0 (silencio) a 1.0 (máximo)
+        music.volume = 0.6;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                isPlaying = false;
+                musicBtn.classList.remove('playing');
+                musicIcon.innerText = '🎵';
+                musicText.innerText = 'Reproducir canción';
+            } else {
+                music.play().then(() => {
+                    isPlaying = true;
+                    musicBtn.classList.add('playing');
+                    musicIcon.innerText = '⏸️';
+                    musicText.innerText = 'Pausar canción';
+                }).catch(() => {
+                    alert('Asegúrate de tener un archivo de audio válido (como cancion.mp3) en la misma carpeta.');
+                });
+            }
+        }
+
+        musicBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            autoStartAttempted = true;
+            toggleMusic();
+        });
+
+        // Intenta iniciar la música automáticamente cuando tu pareja haga su primer clic en la página
+        document.addEventListener('click', () => {
+            if (!autoStartAttempted && !isPlaying) {
+                autoStartAttempted = true;
+                toggleMusic();
+            }
+        }, { once: true });
+
+        // --- FLORES EN MOVIMIENTO ---
+        const flowers = ['🌸', '🌹', '🌺', '🌷', '💮', '✨'];
+        
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.classList.add('flower');
+            flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.fontSize = (Math.random() * 18 + 14) + 'px';
+            
+            const duration = Math.random() * 7 + 6;
+            flower.style.animationDuration = duration + 's';
+            
+            document.body.appendChild(flower);
+
+            setTimeout(() => {
+                flower.remove();
+            }, duration * 1000);
+        }
+
+        setInterval(createFlower, 450);
+    </script>
+
+</body>
+</html>
